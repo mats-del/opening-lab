@@ -274,7 +274,7 @@ function renderTrain() {
     '<aside class="right-stack">' +
       '<section class="panel lesson-panel"><span class="panel-kicker">AKTUELLE ERÖFFNUNG</span>' +
         '<h2 class="opening-name">' + escapeHtml(entry.name) + "</h2>" +
-        '<div class="opening-meta"><span class="pill">' + escapeHtml(entry.eco) + '</span><span class="pill muted-pill">' + entry.moves.length + " Halbzüge</span><span class="pill muted-pill">" + (state.manualMode ? "Analyse" : "Lernlinie") + "</span></div>" +
+        '<div class="opening-meta"><span class="pill">' + escapeHtml(entry.eco) + '</span><span class="pill muted-pill">' + entry.moves.length + ' Halbzüge</span><span class="pill muted-pill">' + (state.manualMode ? "Analyse" : "Lernlinie") + "</span></div>" +
         '<p class="lesson-copy">' + (state.manualMode ? "Du hast die vorgegebene Linie verlassen. Untersuche die Stellung frei oder setze die Eröffnungssequenz mit Reset zurück." : "Spiele die Zugfolge Schritt für Schritt durch. Nutze das Brett, um die Stellung zu verstehen, statt nur Zugfolgen auswendig zu lernen.") + "</p>" +
         '<div class="panel-head"><span class="panel-title">Zugfolge</span><span class="panel-kicker">' + entry.moves.length + " PLY</span></div>" +
         '<div class="line-list">' + renderMoveList(entry) + "</div>" +
