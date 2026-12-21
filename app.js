@@ -329,7 +329,7 @@ function renderQuiz() {
 function renderRepertoire() {
   const entries = state.repertoire;
   const rows = entries.map(function(item, index) {
-    return '<div class="rep-row"><div class="rep-badge">' + escapeHtml(item.eco || "PGN") + "</div><div class="rep-main"><strong>" + escapeHtml(item.name) + "</strong><small>" + escapeHtml(item.pgn) + "</small></div>" +
+    return '<div class="rep-row"><div class="rep-badge">' + escapeHtml(item.eco || "PGN") + '</div><div class="rep-main"><strong>' + escapeHtml(item.name) + "</strong><small>" + escapeHtml(item.pgn) + "</small></div>" +
       '<div class="rep-actions"><button class="small-button" data-action="open-repertoire-entry" data-index="' + index + '">Öffnen</button><button class="small-button" data-action="remove-repertoire" data-index="' + index + '" aria-label="Aus Repertoire entfernen">×</button></div></div>';
   }).join("");
   return '<div class="stat-strip"><div class="panel stat-card"><strong>' + entries.length + '</strong><span>GESPEICHERTE LINIEN</span></div><div class="panel stat-card"><strong>' + state.stats.correct + '</strong><span>RICHTIGE QUIZ-ZÜGE</span></div><div class="panel stat-card"><strong>' + state.stats.bestStreak + '</strong><span>BESTE SERIE</span></div></div>' +
