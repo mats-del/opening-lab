@@ -190,7 +190,7 @@ function renderBoard() {
     files.forEach(function(file, colIndex) {
       const square = file + rank;
       const piece = state.game.get(square);
-      const light = (file.charCodeAt(0) - 97 + rank) % 2 === 1;
+      const light = (file.charCodeAt(0) - 97 + rank) % 2 === 0;
       const classes = ["square", light ? "light" : "dark"];
       if (state.selectedSquare === square) classes.push("selected");
       if (last && (last.from === square || last.to === square)) classes.push("last-move");
@@ -212,17 +212,20 @@ function renderBoard() {
   return '<div class="chessboard" role="group" aria-label="Interaktives Schachbrett">' + html.join("") + "</div>";
 }
 function boardPanel(title, counter, progress) {
-  return '<section class="panel board-panel">' +
-    '<div class="board-heading"><span class="position-label">' + escapeHtml(title) + '</span><span class="move-counter">' + escapeHtml(counter) + "</span></div>" +
-    '<div class="board-stage">' + renderBoard() + "</div>" +
-    '<div class="board-actions"><div class="move-controls">' +
+  const controls = state.view === "quiz"
+    ? '<div class="board-tools"><button class="tool-button" data-action="flip-board">Brett drehen ↻</button></div>'
+    : '<div class="move-controls">' +
       '<button class="control-button" data-action="first-move" title="Anfang" aria-label="Anfang">⟪</button>' +
       '<button class="control-button" data-action="previous-move" title="Ein Zug zurück" aria-label="Ein Zug zurück">‹</button>' +
       '<button class="control-button" data-action="next-move" title="Ein Zug vor" aria-label="Ein Zug vor">›</button>' +
       '<button class="control-button" data-action="last-move" title="Ende" aria-label="Ende">⟫</button>' +
-    '</div><div class="board-tools"><button class="tool-button" data-action="flip-board">Brett drehen ↻</button><button class="tool-button" data-action="reset-line">↺ Reset</button></div></div>' +
+    '</div><div class="board-tools"><button class="tool-button" data-action="flip-board">Brett drehen ↻</button><button class="tool-button" data-action="reset-line">↺ Reset</button></div>';
+  return '<section class="panel board-panel">' +
+    '<div class="board-heading"><span class="position-label">' + escapeHtml(title) + '</span><span class="move-counter">' + escapeHtml(counter) + '</span></div>' +
+    '<div class="board-stage">' + renderBoard() + '</div>' +
+    '<div class="board-actions">' + controls + '</div>' +
     '<div class="line-progress"><span style="width:' + Math.max(0, Math.min(100, progress)) + '%"></span></div>' +
-  "</section>";
+  '</section>';
 }
 function renderMoveList(entry) {
   if (!entry || !entry.moves.length) return '<p class="lesson-copy">Keine Züge vorhanden.</p>';
@@ -457,9 +460,9 @@ function exportRepertoire() {
   }
   const chunks = state.repertoire.map(function(item) {
     const game = new Chess();
-    game.header("Event", "Opening Lab Study");
-    game.header("Opening", item.name);
-    game.header("ECO", item.eco || "—");
+    game.setHeader("Event", "Opening Lab Study");
+    game.setHeader("Opening", item.name);
+    game.setHeader("ECO", item.eco || "—");
     const tokens = validatedMoves(item.pgn);
     tokens.forEach(function(move) { game.move(move); });
     return game.pgn();
@@ -485,7 +488,7 @@ function importPgn() {
     game.loadPgn(pgn);
     const moves = game.history();
     if (!moves.length) throw new Error("Keine Züge gefunden");
-    const headers = game.header();
+    const headers = game.getHeaders();
     const name = headers.Opening || headers.Event || "Importierte Variante";
     saveEntry({ id: "import-" + Date.now(), name: name, eco: headers.ECO || "PGN", pgn: moves.map(function(move, i) { return (i % 2 === 0 ? (Math.floor(i / 2) + 1) + ". " : "") + move; }).join(" ") });
     area.value = "";
