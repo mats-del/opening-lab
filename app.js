@@ -304,7 +304,7 @@ function renderLibrary() {
     '<select class="select-field" id="ecoFilter" aria-label="ECO-Bereich">' +
       '<option value="all"' + (state.eco === "all" ? " selected" : "") + '>Alle ECO</option>' +
       ["A","B","C","D","E"].map(function(letter) { return '<option value="' + letter + '"' + (state.eco === letter ? " selected" : "") + ">Bereich " + letter + "</option>"; }).join("") +
-    "</select></div><span class="results-count">" + filtered.length.toLocaleString("de-DE") + " ERÖFFNUNGEN GEFUNDEN</span></div>" +
+    '</select></div><span class="results-count">' + filtered.length.toLocaleString("de-DE") + " ERÖFFNUNGEN GEFUNDEN</span></div>" +
     (cards ? '<div class="opening-grid">' + cards + "</div>" : '<div class="empty-state"><strong>Keine passende Eröffnung gefunden.</strong>Ändere die Suche oder den ECO-Filter.</div>') +
     (filtered.length > shown.length ? '<div class="load-more"><button class="secondary-button" data-action="load-more">Weitere Eröffnungen laden</button></div>' : "");
 }
