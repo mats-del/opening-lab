@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111613">
+  <meta name="description" content="Opening Lab — interaktives Schach-Eröffnungstraining mit Bibliothek, Quiz und persönlichem Repertoire.">
+  <title>Opening Lab · Chess Study</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="./" aria-label="Opening Lab Startseite">
+        <span class="brand-mark">♞</span>
+        <span><strong>OPENING</strong><small>LAB / CHESS STUDY</small></span>
+      </a>
+
+      <div class="side-label">DEIN STUDIO</div>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <button class="nav-item active" data-view="train"><span class="nav-icon">⌗</span><span>Training</span><kbd>01</kbd></button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span><span>Eröffnungsbibliothek</span><kbd>02</kbd></button>
+        <button class="nav-item" data-view="quiz"><span class="nav-icon">◈</span><span>Eröffnungsquiz</span><kbd>03</kbd></button>
+        <button class="nav-item" data-view="repertoire"><span class="nav-icon">▣</span><span>Mein Repertoire</span><kbd>04</kbd></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="side-label">DEIN FORTSCHRITT</div>
+        <div class="side-progress-card">
+          <div class="progress-heading"><span>Quiz richtig</span><strong id="sidebarCorrect">0</strong></div>
+          <div class="progress-track"><span id="sidebarProgress" style="width:0%"></span></div>
+          <p>Jede Stellung ist eine neue Entscheidung.</p>
+        </div>
+        <div class="data-source"><span class="status-dot"></span><span id="dataStatus">Eröffnungen werden geladen …</span></div>
+        <div class="sidebar-credit">BUILT FOR THE NEXT MOVE.</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>OPENING LAB</span><b>/</b><strong id="crumbCurrent">TRAINING</strong></div>
+        <div class="topbar-actions">
+          <label class="global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Eröffnung suchen …" autocomplete="off"></label>
+          <button class="icon-button" id="quickLibrary" aria-label="Bibliothek öffnen" title="Bibliothek öffnen">⌕</button>
+          <div class="avatar">M</div>
+        </div>
+      </header>
+
+      <section class="page-intro">
+        <div>
+          <div class="eyebrow" id="viewEyebrow">DEIN SCHACHSTUDIO</div>
+          <h1 id="viewTitle">Die nächste Stellung gehört dir.</h1>
+          <p id="viewSubtitle">Baue ein Repertoire auf, verstehe typische Züge und trainiere sie, bis sie sitzen.</p>
+        </div>
+        <div class="intro-meta"><span class="live-pulse"></span><span>DEIN PERSÖNLICHER STUDY SPACE</span></div>
+      </section>
+
+      <section id="content" class="content-area">
+        <div class="loading-panel">
+          <div class="loader"></div>
+          <strong>Eröffnungsdaten werden geladen</strong>
+          <span>Die Bibliothek wird aus der Lichess-Datenbank aufgebaut.</span>
+        </div>
+      </section>
+
+      <footer class="main-footer">
+        <span>OPENING LAB <i>·</i> LEARN THE POSITION, NOT JUST THE MOVE</span>
+        <span>DATA: LICHESS CHESS OPENINGS · CC0</span>
+      </footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
