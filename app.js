@@ -320,7 +320,7 @@ function renderQuiz() {
   const feedback = q.message ? '<div class="quiz-feedback' + (q.finished ? "" : " wrong") + '">' + escapeHtml(q.message) + "</div>" : "";
   const explanation = q.finished ? '<p class="lesson-copy">Die Linie war <strong>' + escapeHtml(entry.name) + "</strong> (" + escapeHtml(entry.eco) + "). Schau dir die Fortsetzung im Trainingsbereich an.</p>" : "";
   return '<div class="quiz-layout"><div>' + boardPanel("FINDE DEN NÄCHSTEN ZUG", (q.ply + 1) + ". HALBZUG", (q.ply / Math.max(1, entry.moves.length)) * 100) +
-    '<div class="quiz-feedback" style="margin-top:12px">Du spielst ' + (q.color === "w" ? "Weiß" : "Schwarz") + ". Wähle eine Figur und anschließend das Zielfeld.</div></div>' +
+    '<div class="quiz-feedback" style="margin-top:12px">Du spielst ' + (q.color === "w" ? "Weiß" : "Schwarz") + '. Wähle eine Figur und anschließend das Zielfeld.</div></div>' +
     '<aside class="panel quiz-info"><span class="panel-kicker">STELLUNG ERKENNEN</span><h2>' + (q.finished ? "Sauber gespielt." : "Was ist dein Zug?") + "</h2>" +
     '<div class="quiz-question">' + (q.finished ? "Richtiger Zug gefunden." : "Finde den nächsten Zug der Eröffnungslinie.") + "</div>" + feedback + explanation +
     '<div class="stat-strip"><div class="panel stat-card"><strong>' + state.stats.correct + '</strong><span>RICHTIG</span></div><div class="panel stat-card"><strong>' + state.stats.attempts + '</strong><span>VERSUCHE</span></div><div class="panel stat-card"><strong>' + state.stats.streak + '</strong><span>SERIE</span></div></div>' +
